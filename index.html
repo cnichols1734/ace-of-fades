@@ -364,6 +364,171 @@
             font-weight: 600;
         }
 
+        /* Customer Cuts Slideshow */
+        .customer-cuts {
+            padding: 100px 2rem;
+            background: var(--charcoal);
+            text-align: center;
+        }
+
+        .customer-cuts .section-header p {
+            color: rgba(255,255,255,0.7);
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+
+        .slideshow-container {
+            max-width: 600px;
+            margin: 3rem auto 2rem;
+            position: relative;
+        }
+
+        .slides-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            aspect-ratio: 1;
+            background: var(--navy);
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .see-all-btn {
+            margin-top: 1.5rem;
+            padding: 12px 32px;
+            background: transparent;
+            border: 2px solid var(--copper);
+            color: var(--copper);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .see-all-btn:hover {
+            background: var(--copper);
+            color: var(--white);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+        }
+
+        .lightbox.active {
+            display: block;
+        }
+
+        .lightbox-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 1rem;
+            right: 2rem;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 3rem;
+            cursor: pointer;
+            z-index: 2001;
+        }
+
+        .lightbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .lightbox-grid img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .lightbox-grid img:hover {
+            transform: scale(1.05);
+        }
+
+        .lightbox-full {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+        }
+
+        .lightbox-full.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-full img {
+            max-width: 90%;
+            max-height: 90vh;
+            object-fit: contain;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(184,115,51,0.8);
+            border: none;
+            color: white;
+            font-size: 2rem;
+            padding: 1rem;
+            cursor: pointer;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-nav.prev { left: 2rem; }
+        .lightbox-nav.next { right: 2rem; }
+
         /* Booking Section */
         .booking {
             padding: 120px 2rem;
@@ -506,9 +671,24 @@
             .services,
             .why,
             .testimonials,
-            .booking {
+            .booking,
+            .customer-cuts {
                 padding: 80px 1.5rem;
             }
+
+            .lightbox-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .lightbox-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 1.5rem;
+                padding: 0.5rem;
+            }
+
+            .lightbox-nav.prev { left: 0.5rem; }
+            .lightbox-nav.next { right: 0.5rem; }
         }
 
         /* Loading Animation */
@@ -570,7 +750,7 @@
             <p>Mont Belvieu's premier destination for precision fades, sharp edge-ups, and classic barbering. Where skill meets style.</p>
             <div class="hero-buttons">
                 <a href="#book" class="btn btn-primary">Book Online</a>
-                <a href="https://booksy.com" target="_blank" class="btn btn-secondary">View on Booksy</a>
+                <a href="https://booksy.com/en-us/97648_ace-of-fades_barber-shop_37075_dayton?do=invite&_branch_match_id=1402168927578826035&utm_medium=merchant_customer_invite&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXT07J0UvKz88urtRLzs%2FVNy5KzjVK9KksC06yrytKTUstKsrMS49PKsovL04tsnXOKMrPTQUAtmGw%2BzwAAAA%3D" target="_blank" class="btn btn-secondary">View on Booksy</a>
             </div>
             <div class="hero-stats">
                 <div class="stat">
@@ -599,7 +779,7 @@
                     <p>Located in Mont Belvieu, we serve students from Barbers Hill schools, plant workers from nearby facilities, professionals commuting to Houston, and local residents who value a barbershop that remembers their name and their preferred style.</p>
                 </div>
                 <div class="about-image">
-                    <img src="https://images.unsplash.com/photo-1599351431202-0e671340044d?w=800" alt="Classic barbershop interior">
+                    <img src="images/ace-interior.jpeg" alt="ACE of FADES barbershop interior">
                 </div>
             </div>
         </div>
@@ -638,6 +818,57 @@
             </div>
         </div>
     </section>
+
+    <section class="customer-cuts">
+        <div class="container">
+            <div class="section-header">
+                <h2>Customer Cuts</h2>
+                <p>See what we can do for you</p>
+            </div>
+            <div class="slideshow-container">
+                <div class="slides-wrapper">
+                    <div class="slide active">
+                        <img src="images/ace-interior.jpeg" alt="Customer cut">
+                    </div>
+                    <div class="slide">
+                        <img src="images/2a149db3ede1411da938ad278fe114e1.jpeg" alt="Customer cut">
+                    </div>
+                    <div class="slide">
+                        <img src="images/2cdf56ba6cec4730af0c8dec751a2a41.jpeg" alt="Customer cut">
+                    </div>
+                    <div class="slide">
+                        <img src="images/433d7a71062a4c21ab7e08aa1781e726.jpeg" alt="Customer cut">
+                    </div>
+                    <div class="slide">
+                        <img src="images/6cefc830a8fd423fa85e341fe251a6af.jpeg" alt="Customer cut">
+                    </div>
+                    <div class="slide">
+                        <img src="images/84ec435886e7466ab225b7639f0d9c69.jpeg" alt="Customer cut">
+                    </div>
+                    <div class="slide">
+                        <img src="images/e3b7ef3ad70a4dcea5a6266b227f7a7b.jpeg" alt="Customer cut">
+                    </div>
+                    <div class="slide">
+                        <img src="images/f8a315ef0e7e498b99adb13345e82bdf.jpeg" alt="Customer cut">
+                    </div>
+                </div>
+                <button class="see-all-btn" onclick="openLightbox()">See All Photos</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+            <div class="lightbox-grid" id="lightboxGrid"></div>
+        </div>
+        <div class="lightbox-full" id="lightboxFull">
+            <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+            <button class="lightbox-nav prev" onclick="navigateFull(-1)">&#10094;</button>
+            <img id="fullImage" src="" alt="Full size">
+            <button class="lightbox-nav next" onclick="navigateFull(1)">&#10095;</button>
+        </div>
+    </div>
 
     <section class="why" id="why">
         <div class="container">
@@ -685,7 +916,7 @@
         <div class="container">
             <h2>Book Your Cut</h2>
             <p>Skip the wait. Book your appointment online 24/7 through Booksy and get the precision fade you deserve.</p>
-            <a href="https://booksy.com" target="_blank" class="btn btn-primary">Book Online Now</a>
+            <a href="https://booksy.com/en-us/97648_ace-of-fades_barber-shop_37075_dayton?do=invite&_branch_match_id=1402168927578826035&utm_medium=merchant_customer_invite&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXT07J0UvKz88urtRLzs%2FVNy5KzjVK9KksC06yrytKTUstKsrMS49PKsovL04tsnXOKMrPTQUAtmGw%2BzwAAAA%3D" target="_blank" class="btn btn-primary">Book Online Now</a>
             <p style="margin-top: 2rem; font-size: 1rem; color: rgba(255,255,255,0.6);">
                 Walk-ins welcome based on availability
             </p>
@@ -706,7 +937,7 @@
             </div>
             <div class="footer-section">
                 <h3>Book Online</h3>
-                <p><a href="https://booksy.com" target="_blank">Booksy: 24/7 Scheduling</a></p>
+                <p><a href="https://booksy.com/en-us/97648_ace-of-fades_barber-shop_37075_dayton?do=invite&_branch_match_id=1402168927578826035&utm_medium=merchant_customer_invite&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXT07J0UvKz88urtRLzs%2FVNy5KzjVK9KksC06yrytKTUstKsrMS49PKsovL04tsnXOKMrPTQUAtmGw%2BzwAAAA%3D" target="_blank">Booksy: 24/7 Scheduling</a></p>
                 <p>Available appointments updated daily</p>
             </div>
         </div>
@@ -717,7 +948,7 @@
     </footer>
 
     <div class="mobile-call-bar">
-        <a href="https://booksy.com" target="_blank">BOOK ONLINE 24/7</a>
+        <a href="https://booksy.com/en-us/97648_ace-of-fades_barber-shop_37075_dayton?do=invite&_branch_match_id=1402168927578826035&utm_medium=merchant_customer_invite&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXT07J0UvKz88urtRLzs%2FVNy5KzjVK9KksC06yrytKTUstKsrMS49PKsovL04tsnXOKMrPTQUAtmGw%2BzwAAAA%3D" target="_blank">BOOK ONLINE 24/7</a>
     </div>
 
     <script type="application/ld+json">
@@ -737,6 +968,86 @@
             "https://www.facebook.com/people/ACE-of-FADES/100047549779306"
         ]
     }
+    </script>
+    <script>
+        const slideImages = [
+            'images/ace-interior.jpeg',
+            'images/2a149db3ede1411da938ad278fe114e1.jpeg',
+            'images/2cdf56ba6cec4730af0c8dec751a2a41.jpeg',
+            'images/433d7a71062a4c21ab7e08aa1781e726.jpeg',
+            'images/6cefc830a8fd423fa85e341fe251a6af.jpeg',
+            'images/84ec435886e7466ab225b7639f0d9c69.jpeg',
+            'images/e3b7ef3ad70a4dcea5a6266b227f7a7b.jpeg',
+            'images/f8a315ef0e7e498b99adb13345e82bdf.jpeg',
+            'images/0d4a5fa2c5ff4807a27289c09034ed-ace-of-fades-inspiration-3b828809c7d8484688510db0265ae0-booksy.jpeg',
+            'images/31fdb826a71d48f7b471e0d7cb3597-ace-of-fades-inspiration-a374d09e9b8b46cd9187439bf2b491-booksy.jpeg',
+            'images/7c0af05ace62458289fe383a1b80a7-ace-of-fades-inspiration-d6c092595b764191a636d7f272250f-booksy.jpeg',
+            'images/8f3ca510f10c46ec9273a9dca8c5ec-ace-of-fades-inspiration-a6c2b46c8d3b4865953077c33f463a-booksy.jpeg',
+            'images/a8821b6b297947b883092b1a7a0e4c-ace-of-fades-inspiration-f09d88b55f214c5daec5232b5cc9d1-booksy.jpeg',
+            'images/bde0431a357346fcafdae2f9ea6292-ace-of-fades-inspiration-d8a13768314e45e787df0fcc110f11-booksy.jpeg',
+            'images/cc4c98d02d174a229304785a4339bb-ace-of-fades-inspiration-7907faf723014400a012f743ffd4f9-booksy.jpeg',
+            'images/e5a751ef56524bc3a0e10ae123ae3a-ace-of-fades-inspiration-8779c27fefdf492cb675245bcf2213-booksy.jpeg',
+            'images/e5e832f49bae41419b674906bbcf46-ace-of-fades-inspiration-4a9f86e070784fe7833a6f51ab13d0-booksy.jpeg',
+            'images/ed050b0d0bbf434ea1412d12a626f0-ace-of-fades-inspiration-3f32b17c9b714443b154810d0343ac-booksy.jpeg',
+            'images/ef8ff9f19a1246c290ba2328b455e0-ace-of-fades-inspiration-c45507518dd44a2cb1cc5022e35c50-booksy.jpeg',
+            'images/f2b3075e8b4f4482b29d74cdb9bcef-ace-of-fades-inspiration-920f53ea8bc74528b62e1620bca9e4-booksy.jpeg',
+            'images/f6df9c6c26a24109987c6cde853819-ace-of-fades-inspiration-6a5cd975301048f0a13d4be03a96af-booksy.jpeg',
+            'images/f8e1abc0a5334b9f829a8fbfef0cbc-ace-of-fades-inspiration-6976df868585446287914a21a859a2-booksy.jpeg',
+            'images/08b8eab327044aba8af884ff3e099c-ace-of-fades-inspiration-1383ae3314944a03bef2f4b06e92f7-booksy.jpeg',
+            'images/4ce82412cf764ae589223f551817da-ace-of-fades-biz-photo-f784aeecfca043099cd8e295dc2345-booksy.jpeg'
+        ];
+
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        setInterval(nextSlide, 3000);
+
+        function openLightbox() {
+            const grid = document.getElementById('lightboxGrid');
+            grid.innerHTML = '';
+            slideImages.forEach((src, index) => {
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = 'Customer cut ' + (index + 1);
+                img.onclick = () => openFullView(index);
+                grid.appendChild(img);
+            });
+            document.getElementById('lightbox').classList.add('active');
+            document.getElementById('lightboxGrid').parentElement.style.display = 'block';
+            document.getElementById('lightboxFull').classList.remove('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        let currentFullIndex = 0;
+
+        function openFullView(index) {
+            currentFullIndex = index;
+            document.getElementById('lightboxGrid').parentElement.style.display = 'none';
+            document.getElementById('lightboxFull').classList.add('active');
+            document.getElementById('fullImage').src = slideImages[index];
+        }
+
+        function navigateFull(direction) {
+            currentFullIndex = (currentFullIndex + direction + slideImages.length) % slideImages.length;
+            document.getElementById('fullImage').src = slideImages[currentFullIndex];
+        }
+
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) closeLightbox();
+        });
     </script>
 </body>
 </html>
