@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACE of FADES | Mont Belvieu Barber Shop | Men's Custom Haircuts & Fades</title>
+    <meta name="description" content="ACE of FADES - Mont Belvieu's premier barbershop specializing in men's custom haircuts, fades, edge-ups, and beard trims. Book online 24/7.">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --charcoal: #2c2c2c;
+            --navy: #1a1a3e;
+            --copper: #b87333;
+            --leather: #6b4423;
+            --white: #ffffff;
+            --off-white: #f5f5f5;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--white);
+            background-color: var(--charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 62, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(184, 115, 51, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.75rem;
+            color: var(--copper);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--copper);
+        }
+
+        .nav-phone {
+            display: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(rgba(26, 26, 62, 0.85), rgba(44, 44, 44, 0.9)), url('https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=1920') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(4rem, 12vw, 8rem);
+            letter-spacing: 8px;
+            margin-bottom: 1rem;
+            line-height: 1;
+            color: var(--white);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: var(--copper);
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--copper);
+            color: var(--white);
+            border-color: var(--copper);
+        }
+
+        .btn-primary:hover {
+            background: var(--leather);
+            border-color: var(--leather);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--copper);
+            border-color: var(--copper);
+        }
+
+        .btn-secondary:hover {
+            background: var(--copper);
+            color: var(--white);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            color: var(--copper);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.7);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* About Section */
+        .about {
+            padding: 120px 2rem;
+            background: var(--navy);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            filter: grayscale(30%);
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: -20px;
+            bottom: -20px;
+            border: 3px solid var(--copper);
+            z-index: -1;
+        }
+
+        .about-text h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--copper);
+            letter-spacing: 3px;
+        }
+
+        .about-text p {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 120px 2rem;
+            background: var(--charcoal);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.5rem;
+            color: var(--copper);
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-item {
+            padding: 2rem;
+            border: 1px solid rgba(184, 115, 51, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .service-item:hover {
+            border-color: var(--copper);
+            transform: translateY(-2px);
+        }
+
+        .service-item h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.75rem;
+            color: var(--copper);
+            margin-bottom: 0.75rem;
+            letter-spacing: 2px;
+        }
+
+        .service-item p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.95rem;
+        }
+
+        /* Why Section */
+        .why {
+            padding: 120px 2rem;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--charcoal) 100%);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .why-item {
+            padding: 2rem;
+        }
+
+        .why-item h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--copper);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .why-item p {
+            color: rgba(255,255,255,0.75);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 120px 2rem;
+            background: var(--navy);
+        }
+
+        .testimonial {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 3rem 2rem;
+            position: relative;
+        }
+
+        .testimonial::before {
+            content: '"';
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 8rem;
+            color: var(--copper);
+            opacity: 0.3;
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-size: 1.35rem;
+            color: rgba(255,255,255,0.9);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .testimonial-source {
+            color: var(--copper);
+            font-weight: 600;
+        }
+
+        /* Booking Section */
+        .booking {
+            padding: 120px 2rem;
+            background: var(--charcoal);
+            text-align: center;
+        }
+
+        .booking h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.5rem;
+            color: var(--copper);
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+        }
+
+        .booking p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.8);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 2rem 30px;
+            background: var(--navy);
+            border-top: 1px solid rgba(184, 115, 51, 0.3);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            color: var(--copper);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            line-height: 2;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--copper);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Sticky Call Bar */
+        .mobile-call-bar {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--navy);
+            padding: 1rem;
+            border-top: 2px solid var(--copper);
+            z-index: 999;
+            justify-content: center;
+        }
+
+        .mobile-call-bar a {
+            font-family: 'Bebas Neue', sans-serif;
+            color: var(--copper);
+            text-decoration: none;
+            font-size: 1.25rem;
+            letter-spacing: 2px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .nav-phone {
+                display: block;
+            }
+
+            .nav-phone a {
+                color: var(--copper);
+                text-decoration: none;
+                font-weight: 600;
+            }
+
+            .hero {
+                padding: 6rem 1.5rem 3rem;
+            }
+
+            .hero h1 {
+                letter-spacing: 4px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-image {
+                order: -1;
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mobile-call-bar {
+                display: flex;
+            }
+
+            body {
+                padding-bottom: 60px;
+            }
+
+            .about,
+            .services,
+            .why,
+            .testimonials,
+            .booking {
+                padding: 80px 1.5rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(184, 115, 51, 0.2);
+            z-index: 9999;
+        }
+
+        .loader-bar {
+            height: 100%;
+            background: var(--copper);
+            animation: load 1.5s ease-out forwards;
+        }
+
+        @keyframes load {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="fade-in">
+    <div class="loader">
+        <div class="loader-bar"></div>
+    </div>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo">ACE of FADES</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#why">Why Us</a></li>
+                <li><a href="#book">Book Online</a></li>
+            </ul>
+            <div class="nav-phone">
+                <a href="tel:+1">CALL NOW</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>ACE of FADES</h1>
+            <p class="hero-subtitle">Specializing in Men's Custom Haircuts</p>
+            <p>Mont Belvieu's premier destination for precision fades, sharp edge-ups, and classic barbering. Where skill meets style.</p>
+            <div class="hero-buttons">
+                <a href="#book" class="btn btn-primary">Book Online</a>
+                <a href="https://booksy.com" target="_blank" class="btn btn-secondary">View on Booksy</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">1,400+</span>
+                    <span class="stat-label">Facebook Followers</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">945+</span>
+                    <span class="stat-label">Shop Check-Ins</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">#1</span>
+                    <span class="stat-label">Fade Specialists</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>The Art of the Fade</h2>
+                    <p>ACE of FADES isn't trying to be everything to everyone. We're specialists who understand that a proper fade requires skill, precision, and an eye for detail that only comes with experience.</p>
+                    <p>Low fades, mid fades, high fades, skin fades, taper fades—these aren't just styles, they're technical disciplines. In a world of generic salons that happen to cut men's hair, we've built our reputation on mastering the most technically demanding haircut style.</p>
+                    <p>Located in Mont Belvieu, we serve students from Barbers Hill schools, plant workers from nearby facilities, professionals commuting to Houston, and local residents who value a barbershop that remembers their name and their preferred style.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1599351431202-0e671340044d?w=800" alt="Classic barbershop interior">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Services</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-item">
+                    <h3>Custom Fades</h3>
+                    <p>Low, mid, high, skin, and taper fades executed with precision. Our signature service and the foundation of our reputation.</p>
+                </div>
+                <div class="service-item">
+                    <h3>Edge-Ups</h3>
+                    <p>Clean, defined lines that frame your face perfectly. Sharp edges that stay crisp between cuts.</p>
+                </div>
+                <div class="service-item">
+                    <h3>Beard Trims</h3>
+                    <p>Professional beard shaping and grooming. From subtle cleanup to full beard sculpting.</p>
+                </div>
+                <div class="service-item">
+                    <h3>Hot Towel</h3>
+                    <p>Traditional hot towel treatment for the ultimate barbershop experience. Relaxation meets grooming.</p>
+                </div>
+                <div class="service-item">
+                    <h3>All Hair Types</h3>
+                    <p>Expertise in all textures and hair types. Every client receives personalized attention and care.</p>
+                </div>
+                <div class="service-item">
+                    <h3>Kids Cuts</h3>
+                    <p>Patient, experienced barbering for the next generation. First haircuts and father-son appointments welcome.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why" id="why">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why ACE of FADES</h2>
+            </div>
+            <div class="why-grid">
+                <div class="why-item">
+                    <h3>Specialty Focus</h3>
+                    <p>We don't do everything—we do one thing exceptionally well. The fade is our specialty, not an afterthought.</p>
+                </div>
+                <div class="why-item">
+                    <h3>Book Online 24/7</h3>
+                    <p>Modern convenience meets traditional barbering. Schedule your appointment anytime through Booksy.</p>
+                </div>
+                <div class="why-item">
+                    <h3>Community Proven</h3>
+                    <p>1,400+ Facebook followers and nearly 1,000 documented visits speak to our reputation and staying power.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Clients Say</h2>
+            </div>
+            <div class="testimonial">
+                <p class="testimonial-text">Specializing in men's custom haircuts!</p>
+                <p class="testimonial-source">— ACE of FADES Brand Promise</p>
+            </div>
+            <div class="testimonial">
+                <p class="testimonial-text">Ace of fades in Mont Belvieu — check out pricing, reviews, and open appointments online 24/7!</p>
+                <p class="testimonial-source">— Booksy Description</p>
+            </div>
+            <div class="testimonial">
+                <p class="testimonial-text">Rated among top barbers in Mont Belvieu</p>
+                <p class="testimonial-source">— Yelp Category Ranking</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="booking" id="book">
+        <div class="container">
+            <h2>Book Your Cut</h2>
+            <p>Skip the wait. Book your appointment online 24/7 through Booksy and get the precision fade you deserve.</p>
+            <a href="https://booksy.com" target="_blank" class="btn btn-primary">Book Online Now</a>
+            <p style="margin-top: 2rem; font-size: 1rem; color: rgba(255,255,255,0.6);">
+                Walk-ins welcome based on availability
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Mont Belvieu, TX</p>
+                <p><a href="https://facebook.com/people/ACE-of-FADES/100047549779306" target="_blank">Facebook Page</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Hours</h3>
+                <p>Monday - Saturday: Call to confirm</p>
+                <p>Sunday: Closed</p>
+            </div>
+            <div class="footer-section">
+                <h3>Book Online</h3>
+                <p><a href="https://booksy.com" target="_blank">Booksy: 24/7 Scheduling</a></p>
+                <p>Available appointments updated daily</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ACE of FADES Barber Shop. All rights reserved.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem;">Specializing in Men's Custom Haircuts & Fades</p>
+        </div>
+    </footer>
+
+    <div class="mobile-call-bar">
+        <a href="https://booksy.com" target="_blank">BOOK ONLINE 24/7</a>
+    </div>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Barbershop",
+        "name": "ACE of FADES",
+        "description": "Mont Belvieu's premier barbershop specializing in men's custom haircuts, fades, and beard trims",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Mont Belvieu",
+            "addressRegion": "TX",
+            "addressCountry": "US"
+        },
+        "priceRange": "$",
+        "sameAs": [
+            "https://www.facebook.com/people/ACE-of-FADES/100047549779306"
+        ]
+    }
+    </script>
+</body>
+</html>
